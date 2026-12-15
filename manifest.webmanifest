@@ -19,19 +19,19 @@
   ],
   "icons": [
     {
-      "src": "icons/sheep-192.png",
+      "src": "sheep-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/sheep-512.png",
+      "src": "sheep-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/sheep-512.png",
+      "src": "sheep-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
