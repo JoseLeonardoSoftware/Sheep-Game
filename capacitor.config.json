@@ -1,0 +1,6 @@
+{
+  "appId": "com.sheepgame.app",
+  "appName": "Sheep Game",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}

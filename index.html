@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0bb9c7">
+  <meta name="description" content="Sheep Game — diversão cristã com amigos.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Sheep Game">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+  <title>Sheep Game</title>
+</head>
+<body>
+  <div class="sky-glow"></div>
+  <header class="topbar">
+    <button class="brand" id="homeBrand" aria-label="Voltar ao início">
+      <span class="brand-mark">🐑</span><span>Sheep<span class="brand-light"> Game</span></span>
+    </button>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button class="install-btn" id="installButton" type="button">⬇ INSTALAR</button>
+      <button class="sound-toggle" id="soundToggle" aria-label="Ativar ou desativar sons">🔊</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="homeScreen" class="screen active">
+      <div class="hero">
+        <div class="cloud cloud-a"></div><div class="cloud cloud-b"></div>
+        <div class="hero-sheep">🐑</div>
+        <div class="eyebrow">DIVERSÃO EM COMUNHÃO</div>
+        <h1>Jogue, sorria<br><span>e compartilhe!</span></h1>
+        <p>Uma coleção de jogos para reunir a galera e se divertir.</p>
+        <div class="verse-pill">“O Senhor é o meu pastor” <b>• Salmos 23:1</b></div>
+      </div>
+      <div class="section-heading"><div><span class="eyebrow">SUA DIVERSÃO COMEÇA AQUI</span><h2>Escolha um jogo</h2></div><span class="game-count">01 JOGO</span></div>
+      <button class="game-card" id="openWho">
+        <div class="game-art"><span>🐑</span><span class="goat-mini">🐐</span><i>✦</i></div>
+        <div class="game-info"><span class="tag">JOGO EM GRUPO</span><h3>Quem é a Cabra?</h3><p>Descubra quem são as ovelhas e quem são as Cabras. Será que o impostor vai descobrir o tema?</p><span class="play-link">JOGAR AGORA <b>↗</b></span></div>
+        <div class="card-arrow">›</div>
+      </button>
+      <div class="coming-soon"><span>✧</span><div><b>Mais jogos estão chegando!</b><small>Novos desafios cristãos em breve.</small></div><span class="lock">🔒</span></div>
+      <footer>SHEEP GAME <span>•</span> FEITO PARA JOGAR JUNTOS</footer>
+    </section>
+
+    <section id="setupScreen" class="screen">
+      <button class="back-btn" data-go="homeScreen">← Voltar</button>
+      <div class="page-title"><div class="round-icon">🐑</div><span class="eyebrow">MINIGAME 01</span><h1>Quem Acaba?</h1><p>Prepare a rodada. Depois, cada pessoa pega o celular e vê seu papel em segredo.</p></div>
+      <div class="setup-panel">
+        <label for="players">Quantas pessoas vão jogar?</label>
+        <div class="stepper"><button data-step="players" data-delta="-1">−</button><output id="playersValue">5</output><button data-step="players" data-delta="1">+</button></div>
+        <div class="hint">De 3 a 20 participantes</div>
+        <div class="panel-divider"></div>
+        <label for="goats">Quantas cabras haverá?</label>
+        <div class="stepper"><button data-step="goats" data-delta="-1">−</button><output id="goatsValue">1</output><button data-step="goats" data-delta="1">+</button></div>
+        <div class="hint">Sempre haverá pelo menos uma ovelha.</div>
+      </div>
+      <div class="rules-note"><span>💡</span><p><b>Como funciona?</b> As ovelhas recebem a mesma palavra secreta. As cabras não recebem a palavra e precisam descobrir o tema conversando com o grupo.</p></div>
+      <button class="primary-btn" id="startGame">COMEÇAR RODADA <span>→</span></button>
+    </section>
+
+    <section id="drawScreen" class="screen">
+      <div class="draw-top"><span class="round-label">QUEM ACABA?</span><span class="progress" id="progress">PESSOA 1 DE 5</span></div>
+      <div class="draw-content">
+        <div class="pass-icon">🤝</div>
+        <span class="eyebrow">CELULAR NA MÃO</span>
+        <h1>É a sua vez!</h1>
+        <p>Entregue o celular para a próxima pessoa. Ninguém deve olhar a tela antes de sua vez.</p>
+        <div class="privacy-card"><span>🔒</span><div><b>Seu papel é secreto</b><small>Não mostre o resultado para ninguém.</small></div></div>
+        <button class="primary-btn draw-btn" id="drawButton">🎲 &nbsp; SORTEAR</button>
+      </div>
+    </section>
+
+    <section id="revealScreen" class="screen">
+      <div class="draw-top"><span class="round-label">RESULTADO SECRETO</span><span class="progress" id="revealProgress">PESSOA 1</span></div>
+      <div class="reveal-content">
+        <div class="reveal-symbol" id="roleSymbol">🐑</div>
+        <div class="role-kicker" id="roleKicker">VOCÊ É UMA</div>
+        <h1 id="roleTitle">OVELHA!</h1>
+        <p id="roleDescription">Este é o tema da rodada:</p>
+        <div class="secret-word" id="secretWord">DAVI</div>
+        <p class="goat-warning hidden" id="goatWarning">🤫 Você não recebeu o tema. Escute as pistas, participe da conversa e tente descobrir a palavra!</p>
+        <div class="reveal-tip" id="revealTip">Guarde essa informação. Não fale a palavra diretamente!</div>
+        <button class="primary-btn" id="confirmReveal">OK, ENTENDI <span>→</span></button>
+      </div>
+    </section>
+
+    <section id="finishedScreen" class="screen">
+      <div class="finish-art">🎉🐑</div>
+      <span class="eyebrow">RODADA PREPARADA</span>
+      <h1>Agora é com vocês!</h1>
+      <p>Todos já viram seus papéis. Podem começar a conversa e tentar descobrir quem são as cabras!</p>
+      <div class="finish-card"><span>🐑</span><div><b><span id="sheepTotal">4</span> ovelhas</b><small>Receberam o tema secreto</small></div><span class="finish-goat">🐐</span><div><b><span id="goatTotal">1</span> cabra(s)</b><small>Precisam descobrir o tema</small></div></div>
+      <div class="important-note">O aplicativo não revela os resultados anteriores. A conversa e a brincadeira acontecem fora do celular.</div>
+      <button class="primary-btn" id="newRound">NOVA RODADA ↻</button>
+      <button class="text-btn" id="goHome">VOLTAR AO INÍCIO</button>
+    </section>
+  </main>
+  <div class="install-modal" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+    <div class="install-sheet">
+      <button class="install-close" id="closeInstall" aria-label="Fechar">×</button>
+      <div class="round-icon">🐑</div>
+      <span class="eyebrow" style="color:#08aab8">SHEEP GAME NO SEU CELULAR</span>
+      <h2 id="installTitle">Instale o aplicativo</h2>
+      <div id="installInstructions"></div>
+      <button class="primary-btn" id="installAction">INSTALAR AGORA ↓</button>
+      <div class="install-state" id="installState">Depois de instalado, o jogo poderá abrir sem a barra do navegador.</div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
